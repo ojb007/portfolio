@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오정빈 · Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #0a0a0f;
+      --bg2:          #111118;
+      --fg:           #f0f0f5;
+      --muted:        #6b7280;
+      --muted2:       #9ca3af;
+      --accent:       #7c3aed;
+      --accent-light: #a78bfa;
+      --accent-glow:  rgba(124, 58, 237, 0.12);
+      --border:       #1a1a27;
+      --border2:      #2d2d42;
+      --card:         #12121a;
+      --mono:         'DM Mono', monospace;
+      --sans:         'Noto Sans KR', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(10, 10, 15, 0.82);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--accent-light);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo .dim { color: var(--muted); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--accent-light);
+      transform: scaleX(0);
+      transition: transform 0.2s;
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 7rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 9rem;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent-light);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+      display: flex; align-items: center; gap: 0.8rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--accent-light);
+    }
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #f0f0f5 0%, var(--accent-light) 55%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.25s forwards;
+    }
+    .hero-sub {
+      margin-top: 1.8rem;
+      color: var(--muted2);
+      font-size: 1.02rem;
+      max-width: 520px;
+      line-height: 1.85;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-badges {
+      margin-top: 1.6rem;
+      display: flex; gap: 0.55rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent-light);
+      background: var(--accent-glow);
+      border: 1px solid rgba(124, 58, 237, 0.28);
+      border-radius: 3px;
+      padding: 0.25rem 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    .hero-actions {
+      margin-top: 2.8rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.62s forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.72rem 1.6rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.22s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover {
+      background: #6d28d9;
+      box-shadow: 0 0 24px rgba(124, 58, 237, 0.45);
+    }
+    .btn-outline {
+      border: 1px solid var(--border2);
+      color: var(--muted2);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-light);
+      color: var(--accent-light);
+    }
+
+    /* ── SECTION HEADER ── */
+    .sec-header { margin-bottom: 2.8rem; }
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent-light);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .sec-label::before {
+      content: '';
+      display: inline-block;
+      width: 20px; height: 1px;
+      background: var(--accent-light);
+    }
+    .sec-title {
+      font-size: 1.85rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── ABOUT ── */
+    .about-intro {
+      font-size: 0.97rem;
+      color: var(--muted2);
+      line-height: 1.85;
+      margin-bottom: 1.8rem;
+    }
+    .about-intro strong { color: var(--fg); font-weight: 500; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+      transition: border-color 0.2s;
+    }
+    .about-card:hover { border-color: var(--border2); }
+    .about-card-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--accent-light);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+    .about-card p {
+      font-size: 0.9rem;
+      color: var(--muted2);
+      line-height: 1.8;
+    }
+    .about-card p strong { color: var(--fg); font-weight: 500; }
+
+    /* ── SKILLS ── */
+    .skill-category { margin-bottom: 1.8rem; }
+    .skill-cat-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .skill-grid {
+      display: flex; flex-wrap: wrap; gap: 0.55rem;
+    }
+    .skill-chip {
+      border: 1px solid var(--border2);
+      border-radius: 4px;
+      padding: 0.45rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted2);
+      background: var(--card);
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .skill-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+      background: var(--accent-glow);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.8rem 1.8rem 1.8rem 2.2rem;
+      background: var(--card);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent-light));
+    }
+    .edu-card:hover { border-color: var(--border2); }
+    .edu-school {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent-light);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+    .edu-card h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--fg);
+      margin-bottom: 0.35rem;
+    }
+    .edu-meta {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .edu-desc {
+      font-size: 0.9rem;
+      color: var(--muted2);
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+    .tag-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tag-interest {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.65rem;
+      background: var(--accent-glow);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      border-radius: 3px;
+      color: var(--accent-light);
+    }
+
+    /* ── PROJECTS ── */
+    .project-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.8rem;
+      background: var(--card);
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+    }
+    .project-card:hover {
+      border-color: rgba(124, 58, 237, 0.38);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(0,0,0,0.35);
+    }
+    .project-card:hover::after { opacity: 1; }
+    .project-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .project-card h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--fg);
+      margin-bottom: 0.2rem;
+    }
+    .project-type {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--accent-light);
+      letter-spacing: 0.07em;
+    }
+    .project-link {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border2);
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .project-link:hover {
+      color: var(--accent-light);
+      border-color: var(--accent-light);
+    }
+    .project-card p {
+      font-size: 0.9rem;
+      color: var(--muted2);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+    .project-tags { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.6rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border2);
+      border-radius: 3px;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    #contact .sec-label { justify-content: center; }
+    #contact .sec-label::before { display: none; }
+    .contact-desc {
+      color: var(--muted2);
+      font-size: 0.95rem;
+      max-width: 400px;
+      margin: 0.8rem auto 2.5rem;
+      line-height: 1.8;
+    }
+    .contact-links {
+      display: flex; justify-content: center;
+      gap: 0.8rem; flex-wrap: wrap;
+    }
+    .contact-link {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted2);
+      text-decoration: none;
+      padding: 0.65rem 1.4rem;
+      border: 1px solid var(--border2);
+      border-radius: 6px;
+      transition: all 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .contact-link:hover {
+      color: var(--accent-light);
+      border-color: var(--accent-light);
+      background: var(--accent-glow);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--border2);
+      border-top: 1px solid var(--border);
+      position: relative; z-index: 1;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 5rem 1.2rem; }
+      h1 { font-size: 2.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo"><span class="dim">~/</span>ojb007</span>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">Student Developer</p>
+  <h1>안녕하세요,<br>오정빈입니다.</h1>
+  <p class="hero-sub">
+    소프트웨어로 현실의 문제를 해결하는 데 매력을 느끼는 학생 개발자입니다.<br>
+    컴퓨터 보안과 AI 기술을 탐구하며, 코드로 세상에 기여하는 방법을 배우고 있습니다.
+  </p>
+  <div class="hero-badges">
+    <span class="badge">Computer Science</span>
+    <span class="badge">Security</span>
+    <span class="badge">NLP / AI</span>
+    <span class="badge">HUFS · 한국외국어대학교</span>
+  </div>
+  <div class="hero-actions">
+    <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+    <a href="https://github.com/ojb007" target="_blank" class="btn btn-outline">GitHub →</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="sec-header">
+      <p class="sec-label">about me</p>
+      <h2 class="sec-title">저는 이런 사람입니다</h2>
+    </div>
+    <p class="about-intro">
+      한국외국어대학교 컴퓨터공학과에 재학 중인 학생 개발자 오정빈입니다.
+      배운 것을 직접 구현해보고, 코드가 실제로 동작하는 순간을 좋아합니다.
+      아직 배울 게 많지만, 꾸준히 성장하는 것을 중요하게 생각합니다.
+    </p>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-label">보안에 대한 관심</div>
+        <p>
+          컴퓨터 보안은 단순한 기술이 아닌, <strong>사용자와 시스템을 지키는 철학</strong>이라고 생각합니다.
+          현재 <strong>정보보안기사</strong> 자격증 취득을 준비하며 네트워크 보안, 암호학, 시스템 보안 등을 학습하고 있습니다.
+        </p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">AI · NLP 탐구</div>
+        <p>
+          최근 <strong>LLM과 자연어처리</strong> 분야에 깊은 흥미를 갖게 되었습니다.
+          금융 도메인에서 RAG 파이프라인을 직접 구현하고 벤치마크 데이터셋으로 모델 성능을 평가하는 프로젝트를 진행했습니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="sec-header">
+      <p class="sec-label">skills</p>
+      <h2 class="sec-title">기술 스택</h2>
+    </div>
+    <div class="skill-category">
+      <p class="skill-cat-label">Languages</p>
+      <div class="skill-grid">
+        <div class="skill-chip">Python</div>
+        <div class="skill-chip">Java</div>
+        <div class="skill-chip">C</div>
+        <div class="skill-chip">C++</div>
+        <div class="skill-chip">HTML / CSS</div>
+        <div class="skill-chip">JavaScript</div>
+      </div>
+    </div>
+    <div class="skill-category">
+      <p class="skill-cat-label">Tools & Platforms</p>
+      <div class="skill-grid">
+        <div class="skill-chip">Git</div>
+        <div class="skill-chip">GitHub</div>
+        <div class="skill-chip">Linux</div>
+        <div class="skill-chip">VS Code</div>
+      </div>
+    </div>
+    <div class="skill-category">
+      <p class="skill-cat-label">Interests & Learning</p>
+      <div class="skill-grid">
+        <div class="skill-chip">Computer Security</div>
+        <div class="skill-chip">NLP / LLM</div>
+        <div class="skill-chip">RAG</div>
+        <div class="skill-chip">Algorithm</div>
+        <div class="skill-chip">Network</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <div class="sec-header">
+      <p class="sec-label">education</p>
+      <h2 class="sec-title">학력</h2>
+    </div>
+    <div class="edu-card">
+      <p class="edu-school">한국외국어대학교 · Hankuk University of Foreign Studies</p>
+      <h3>컴퓨터공학과</h3>
+      <p class="edu-meta">학번 202002135 &nbsp;·&nbsp; 재학 중</p>
+      <p class="edu-desc">
+        소프트웨어의 기초부터 시스템, 알고리즘, 보안까지 폭넓은 컴퓨터공학 교과과정을 이수하며
+        이론과 실습을 균형 있게 쌓아가고 있습니다.
+        과목 학습에 그치지 않고, 직접 프로젝트를 만들어보며 현실 문제에 적용하는 경험을 중요시합니다.
+      </p>
+      <div class="tag-row">
+        <span class="tag-interest">컴퓨터 보안</span>
+        <span class="tag-interest">알고리즘</span>
+        <span class="tag-interest">자연어처리</span>
+        <span class="tag-interest">소프트웨어 개발</span>
+        <span class="tag-interest">정보보안기사 준비 중</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="sec-header">
+      <p class="sec-label">projects</p>
+      <h2 class="sec-title">프로젝트</h2>
+    </div>
+    <div class="project-list">
+      <div class="project-card">
+        <div class="project-header">
+          <div>
+            <h3>Financial NLP</h3>
+            <span class="project-type">NLP · AI Research · RAG</span>
+          </div>
+          <a href="https://github.com/ojb007/financial-nlp" target="_blank" class="project-link">GitHub →</a>
+        </div>
+        <p>
+          금융 도메인 자연어처리 연구 프로젝트. RAG(Retrieval-Augmented Generation) 파이프라인을 구축하고,
+          FinQA · FiQA-SA · FPB · Financial MMLU(한국어판) 등 다양한 금융 벤치마크 데이터셋에서
+          EXAONE 모델의 성능을 실험하고 평가했습니다.
+          단순한 모델 사용을 넘어, <strong style="color:var(--fg)">실제 금융 질의응답 문제에 LLM이 어떻게 적용될 수 있는지</strong>를
+          직접 설계하고 검증하는 과정에 집중했습니다.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">NLP</span>
+          <span class="tag">RAG</span>
+          <span class="tag">EXAONE</span>
+          <span class="tag">LLM</span>
+          <span class="tag">Finance</span>
+          <span class="tag">Benchmark</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="sec-label">contact</p>
+    <h2 class="sec-title">연락하기</h2>
+    <p class="contact-desc">
+      궁금한 점이 있거나 이야기를 나누고 싶으시다면<br>편하게 연락 주세요.
+    </p>
+    <div class="contact-links">
+      <a href="https://github.com/ojb007" target="_blank" class="contact-link">GitHub</a>
+      <a href="mailto:202002135@hufs.ac.kr" class="contact-link">202002135@hufs.ac.kr</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 오정빈 &nbsp;·&nbsp; Designed &amp; Built by ojb007
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
